@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174918-764A-StronglyComplementaryPermutationMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $k(n)$ be the maximum cardinality of a set of pairwise strongly complementary $n\\times n$ permutation matrices. By Definitions 4.1 and 4.3, two permutation matrices $P,Q$ are strongly complementary if both conditions hold.\n\n- For all $i,j,h,k\\in\\{1,\\ldots,n\\}$, the equalities $P_{ij}=P_{hk}=Q_{ik}=1$ imply $Q_{hj}=1$.\n- For all $i,j\\in\\{1,\\ldots,n\\}$, the equality $P_{ij}=1$ implies $Q_{ij}=0$.\n\nDetermine $k(n)$ for every $n\\ge 1$. The formal target is the identity\n$$\nk(n)=2^{v_2(n)},\n$$\nwhere $v_2(n)$ is the exponent of $2$ in $n$.",
+          "title": "Maximum size of a pairwise strongly complementary family of permutation matrices",
+          "value": "The maximum determines how many permutation vertices can be selected for the convex-hull construction with the flat bistochastic matrix $W_n$ in §4."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，记 $k(n)$ 为两两强互补的 $n\\times n$ 置换矩阵集合的最大基数。按照定义 4.1 和 4.3，两个置换矩阵 $P,Q$ 强互补，当且仅当同时满足以下两个条件。\n\n- 对任意 $i,j,h,k\\in\\{1,\\ldots,n\\}$，若 $P_{ij}=P_{hk}=Q_{ik}=1$，则 $Q_{hj}=1$。\n- 对任意 $i,j\\in\\{1,\\ldots,n\\}$，若 $P_{ij}=1$，则 $Q_{ij}=0$。\n\n求每个 $n\\ge 1$ 对应的 $k(n)$。形式化目标是下列等式\n$$\nk(n)=2^{v_2(n)},\n$$\n其中 $v_2(n)$ 是 $n$ 的素因数分解中 $2$ 的指数。",
+          "title": "两两强互补的置换矩阵集合的最大基数",
+          "value": "这个最大值确定了第 4 节的凸包构造在平坦双随机矩阵 $W_n$ 之外最多能选入多少个置换矩阵顶点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Grzegorz Rajchel",
+          "Adam Gąsiorowski",
+          "Karol Życzkowski"
+        ],
+        "locator": "arXiv:1804.10715v2, §4, p. 9, first full paragraph, the clause “how the maximal number k of such matrices depends on the dimension n”. The family is introduced at the end of p. 8. Definitions 4.1 and 4.3 are on p. 8. In unisto9.tex the question is on lines 686–690 and the definitions on lines 606–612 and 623–627.",
+        "path": "README.md",
+        "prior_credit": "Rajchel, Gąsiorowski and Życzkowski posed the cardinality question and observed the disjoint-support bound k ≤ n. TrureTuring proves that the maximum for every positive n is 2 raised to the 2-adic valuation of n, with both an upper bound and an attaining family. The accompanying question about unistochasticity appears in §4 on p. 9 and again in §7, question 3, on p. 13.",
+        "revision": "ffd61f59968a75740e52ee93b3f5dc4315f60e83",
+        "sha256": "221b481c10bf323332e628c3d6804ff6afb4a1919075ca0f16cb24bea775435e"
+      },
+      "state": "preparing",
+      "target_digest": "e0c4b22510e97ca843428b0fa0f9d6b4020992a50da5bfb6702e672254b60e13"
+    }
+  }
 }
