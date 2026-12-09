@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order one the only permutation matrix is the single entry matrix with entry one.",
+      "clause": "permutation-matrices",
+      "conclusion": "Equality to the permutation matrix determines every entry, including zero at the positions outside its support.",
+      "definitions": "A permutation sends every row to exactly one column and is bijective, giving one unit entry in every row and every column.",
+      "dependencies": "Mathlib supplies Equiv.Perm and permMatrix. The fixed upstream source records the row to column convention on lines 13 and 45–46.",
+      "hypotheses": "The surrounding family definition instantiates the index type as Fin n, whose decidable equality supplies the matrix construction.",
+      "nonvacuity": "The identity permutation gives a permutation matrix at each positive order and hence an admissible singleton.",
+      "quantifiers": "Each family member has its own existential permutation witness on the common index type.",
+      "scope_and_credit": "The paper defines the complementarity relations on permutation matrices in Definition 4.1 and identifies the set of all order n permutation matrices in §2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal index condition admits coincident indices, as does Definition 4.1. Distinctness applies to members of the family.",
+      "clause": "complementarity",
+      "conclusion": "The consequent is the unit entry Q_{hj}. The family’s ordered pair quantifier also gives the paper’s parenthetical condition with the matrices exchanged.",
+      "definitions": "Matrix function application gives the entry with the specified row and column, so p h k means the entry P_{hk}.",
+      "dependencies": "The definition uses matrix entries and natural number equality. Upstream lines 22–24 have the same body.",
+      "hypotheses": "The three antecedents are the unit entries P_{ij}, P_{hk}, and Q_{ik} in that order.",
+      "nonvacuity": "The predicate tests actual unit entries of permutation matrices whenever its three antecedents hold.",
+      "quantifiers": "All four indices range independently over the common index type. Relabeling Fin n by one through n gives the paper’s index set.",
+      "scope_and_credit": "Definition 4.1 on page 8 supplies the four-index condition. The paragraph introducing it credits Au-Yeng and Cheng [2] for complementarity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one a singleton still qualifies because the family compares distinct members only.",
+      "clause": "strong-complementarity",
+      "conclusion": "The required entry in the second matrix is zero at every such position. The complementarity conjunct keeps the four-index implication in force.",
+      "definitions": "Strong complementarity conjoins complementarity with disjoint support. The binary-entry assumption makes this equivalent to vanishing entrywise product.",
+      "dependencies": "The conjunction invokes the preceding complementarity definition. Upstream lines 26–28 have the same definition after renaming.",
+      "hypotheses": "The support implication starts at any unit entry of the first permutation matrix and applies to the same position in the second.",
+      "nonvacuity": "The fixed attaining-family statement explicitly uses this strong predicate on its matrices, including the order-one family.",
+      "quantifiers": "Both indices range over the entire matrix carrier in the additional support condition.",
+      "scope_and_credit": "Definition 4.3 and its explanation on page 8 supply the strong predicate used by the cardinality question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family contributes size zero and an identity singleton contributes size one for every positive n.",
+      "clause": "attained-cardinalities",
+      "conclusion": "At each fixed n there are only finitely many permutation matrices. The natural number supremum of the nonempty set of attainable sizes therefore represents the attained maximum.",
+      "definitions": "Finset models a set without multiplicities. Set.Pairwise applied to its coercion quantifies over all ordered pairs of distinct members.",
+      "dependencies": "The definition depends on IsPermutationMatrix, IsStronglyComplementary and the natural number supremum, with the same body as upstream lines 34–39.",
+      "hypotheses": "Every member has the permutation-matrix predicate, and each distinct pair meets both conditions of strong complementarity.",
+      "nonvacuity": "The identity singleton gives a member of the size set. Upstream lines 345–349 give a family attaining the claimed value and lines 376–381 bound all admissible sizes.",
+      "quantifiers": "The set under the supremum contains each natural k for which there exists a Finset of cardinality k with the stated membership and pairwise predicates.",
+      "scope_and_credit": "The family is specified on pages 8–9 of §4. The paper gives the disjoint-support bound k ≤ n for this family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proposition includes n = 1 with exponent zero and maximum one. The guard 1 ≤ n restricts the domain to positive matrix orders.",
+      "clause": "maximum-in-every-positive-order",
+      "conclusion": "The equality gives the exact value of the attained maximum. The fixed proof supplies both an upper bound and a family of the claimed size.",
+      "definitions": "The exponent v_2(n) is the natural number returned by padicValNat 2 n for positive n, including exponent zero when n is odd.",
+      "dependencies": "Solution.lean applies the pinned StronglyComplementaryPermutationMaximum.result to the frozen target. The five declaration bodies agree after renaming and whitespace normalization.",
+      "hypotheses": "The hypothesis 1 ≤ n expresses positive matrix order. Robust Hadamard existence belongs to the geometric results of §4.",
+      "nonvacuity": "Upstream matrix_family_lower supplies a witness at the displayed value, and result uses that witness to establish the supremum equality.",
+      "quantifiers": "The dimension varies universally over natural numbers satisfying 1 ≤ n. Each dimension has its own maximum over families of that common order.",
+      "scope_and_credit": "The 2018 authors posed the question in §4 on page 9. TrureTuring supplies the value and proof. The adjacent interior unistochasticity question has its own coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6604bc091607d3653057641102930617e835f5e1ba589e7d4591f54c255706f5",
+  "repository": "lean4human/L4H-20261209-174918-764A-StronglyComplementaryPermutationMaximum",
+  "reviewer_operation": "site-review-fkPHi1tAPSVNzAk9jwP_uEA67FNl7HWAgHm4VujnYfU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper specifies the permutation matrix domain and the two entry conditions in Definitions 4.1 and 4.3, then introduces the pairwise family on page 8 and asks for its maximum in the first full paragraph on page 9. The frozen manuscript and Lean cover the matrix predicate, both relations, the family and its exact maximum at every positive order. The same sentence asks separately about unistochasticity of interior points. Section 7 question 3 asks about the convex hull, with the triangle and two-dimensional faces discussed in §4.",
+  "source_digest": "221b481c10bf323332e628c3d6804ff6afb4a1919075ca0f16cb24bea775435e",
+  "target_id": "proposition"
+}
