@@ -24,6 +24,30 @@
           "value": "这个最大值确定了第 4 节的凸包构造在平坦双随机矩阵 $W_n$ 之外最多能选入多少个置换矩阵顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive order includes one. The identity singleton meets the distinct-pair condition and realizes the claimed order-one maximum.",
+        "correspondence": {
+          "conclusion": "For every positive n the maximum attained cardinality is two to the exponent of two dividing n.",
+          "correspondence": "The bilingual publication text uses the same indices, implication directions, support condition and valuation formula as the frozen statement and the Lean target.",
+          "definitions": "Definitions 4.1 and 4.3 give the universal four-index implication and the additional support condition. Equiv.Perm encodes the permutation matrices to which these conditions apply.",
+          "hypotheses": "The order is positive, each family member is a permutation matrix, and all distinct pairs satisfy both conditions. A robust Hadamard matrix is a hypothesis for the triangle lemma.",
+          "reviewer": "site-review-fkPHi1tAPSVNzAk9jwP_uEA67FNl7HWAgHm4VujnYfU",
+          "scope": "The registered target answers the maximum cardinality clause in §4. The paper also asks about interior unistochasticity there and about the convex hull in §7, question 3.",
+          "source_statement": "Section 4 on pages 8–9 asks how the maximum size of a pairwise strongly complementary family of permutation matrices depends on order."
+        },
+        "dependencies": "The target imports Mathlib. The proof file cites the fixed TrureTuring module at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 and applies its result to the same proposition.",
+        "domains": "The usual one-based n-element index set is represented by Fin n. Permutation matrices have natural valued binary entries and an equivalence of the index type supplies their row and column constraints.",
+        "evidence": {
+          "audit_sha256": "4afc4b5fb7a2df8589033c0b45cc9327b74da15148e267c34674775ecc074b39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6604bc091607d3653057641102930617e835f5e1ba589e7d4591f54c255706f5"
+        },
+        "nonvacuity": "Each positive order admits an identity singleton. The cited declaration bounds every attainable size and establishes attainability at the displayed value.",
+        "preparer": "site-publication-ffd61f59968a75740e52ee93b3f5dc4315f60e83",
+        "reviewer": "site-review-fkPHi1tAPSVNzAk9jwP_uEA67FNl7HWAgHm4VujnYfU",
+        "source_sha256": "221b481c10bf323332e628c3d6804ff6afb4a1919075ca0f16cb24bea775435e",
+        "target_digest": "e0c4b22510e97ca843428b0fa0f9d6b4020992a50da5bfb6702e672254b60e13"
+      },
       "source": {
         "authors": [
           "Grzegorz Rajchel",
@@ -36,7 +60,7 @@
         "revision": "ffd61f59968a75740e52ee93b3f5dc4315f60e83",
         "sha256": "221b481c10bf323332e628c3d6804ff6afb4a1919075ca0f16cb24bea775435e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e0c4b22510e97ca843428b0fa0f9d6b4020992a50da5bfb6702e672254b60e13"
     }
   }
