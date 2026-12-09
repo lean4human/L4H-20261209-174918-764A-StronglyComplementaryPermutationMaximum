@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An $n\\times n$ permutation matrix has entries in $\\{0,1\\}$, with one $1$ in each row and each column.",
+      "id": "permutation-matrices",
+      "lean_fragment": "def StronglyComplementaryTarget.IsPermutationMatrix {α : Type*} [DecidableEq α]\n    (p : Matrix α α ℕ) : Prop :=\n  ∃ σ : Equiv.Perm α, p = σ.permMatrix ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all $i,j,h,k\\in\\{1,\\ldots,n\\}$, the equalities $P_{ij}=P_{hk}=Q_{ik}=1$ imply $Q_{hj}=1$.",
+      "id": "complementarity",
+      "lean_fragment": "  ∀ i j h k, p i j = 1 → p h k = 1 → q i k = 1 → q h j = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all $i,j\\in\\{1,\\ldots,n\\}$, the equality $P_{ij}=1$ implies $Q_{ij}=0$.",
+      "id": "strong-complementarity",
+      "lean_fragment": "  StronglyComplementaryTarget.IsComplementary p q ∧ ∀ i j, p i j = 1 → q i j = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $k(n)$ be the maximum cardinality of a set of pairwise strongly complementary $n\\times n$ permutation matrices.",
+      "id": "attained-cardinalities",
+      "lean_fragment": "  sSup {k | ∃ s : Finset (Matrix (Fin n) (Fin n) ℕ),\n    (∀ p ∈ s, StronglyComplementaryTarget.IsPermutationMatrix p) ∧\n      (s : Set (Matrix (Fin n) (Fin n) ℕ)).Pairwise\n        StronglyComplementaryTarget.IsStronglyComplementary ∧ s.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine $k(n)$ for every $n\\ge 1$. The formal target is the identity\n$$\nk(n)=2^{v_2(n)},\n$$\nwhere $v_2(n)$ is the exponent of $2$ in $n$.",
+      "id": "maximum-in-every-positive-order",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → StronglyComplementaryTarget.maxStronglyComplementary n = 2 ^ padicValNat 2 n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ffd61f59968a75740e52ee93b3f5dc4315f60e83",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition determines the maximum size in every positive order as the largest power of two dividing that order. The cited proof gives the upper bound and attains it.",
+      "credit": "Grzegorz Rajchel, Adam Gąsiorowski and Karol Życzkowski posed the cardinality question and observed the bound by the order. The fixed TrureTuring declaration gives the exact value.",
+      "motivation": "Section 4 uses pairwise strongly complementary permutation matrices together with the flat bistochastic matrix to form a polytope. The maximum family size fixes how many permutation matrices can be selected.",
+      "statement": "For a positive integer $n$, let $k(n)$ be the maximum cardinality of a set of pairwise strongly complementary $n\\times n$ permutation matrices. By Definitions 4.1 and 4.3, two permutation matrices $P,Q$ are strongly complementary if both conditions hold.\n\n- For all $i,j,h,k\\in\\{1,\\ldots,n\\}$, the equalities $P_{ij}=P_{hk}=Q_{ik}=1$ imply $Q_{hj}=1$.\n- For all $i,j\\in\\{1,\\ldots,n\\}$, the equality $P_{ij}=1$ implies $Q_{ij}=0$.\n\nDetermine $k(n)$ for every $n\\ge 1$. The formal target is the identity\n$$\nk(n)=2^{v_2(n)},\n$$\nwhere $v_2(n)$ is the exponent of $2$ in $n$.",
+      "title": "Maximum size of a pairwise strongly complementary family of permutation matrices"
+    },
+    "zh": {
+      "contribution": "形式化命题给出每个正整数阶数的最大基数，即整除该阶数的最大二的幂。所引证明给出上界，并构造达到上界的矩阵族。",
+      "credit": "Grzegorz Rajchel、Adam Gąsiorowski 和 Karol Życzkowski 提出基数问题，并指出矩阵阶数是一个上界。固定的 TrureTuring 声明给出精确值。",
+      "motivation": "论文第 4 节用两两强互补的置换矩阵和平坦双随机矩阵生成多面体。最大基数确定可从置换矩阵中选出多少个成员。",
+      "statement": "对每个正整数 $n$，记 $k(n)$ 为两两强互补的 $n\\times n$ 置换矩阵集合的最大基数。按照定义 4.1 和 4.3，两个置换矩阵 $P,Q$ 强互补，当且仅当同时满足以下两个条件。\n\n- 对任意 $i,j,h,k\\in\\{1,\\ldots,n\\}$，若 $P_{ij}=P_{hk}=Q_{ik}=1$，则 $Q_{hj}=1$。\n- 对任意 $i,j\\in\\{1,\\ldots,n\\}$，若 $P_{ij}=1$，则 $Q_{ij}=0$。\n\n求每个 $n\\ge 1$ 对应的 $k(n)$。形式化目标是下列等式\n$$\nk(n)=2^{v_2(n)},\n$$\n其中 $v_2(n)$ 是 $n$ 的素因数分解中 $2$ 的指数。",
+      "title": "两两强互补的置换矩阵集合的最大基数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174918-764A-StronglyComplementaryPermutationMaximum",
+  "review_scope": {
+    "boundary_cases": "Positive order includes one. The identity singleton meets the distinct-pair condition and realizes the claimed order-one maximum.",
+    "correspondence": {
+      "conclusion": "For every positive n the maximum attained cardinality is two to the exponent of two dividing n.",
+      "correspondence": "The bilingual publication text uses the same indices, implication directions, support condition and valuation formula as the frozen statement and the Lean target.",
+      "definitions": "Definitions 4.1 and 4.3 give the universal four-index implication and the additional support condition. Equiv.Perm encodes the permutation matrices to which these conditions apply.",
+      "hypotheses": "The order is positive, each family member is a permutation matrix, and all distinct pairs satisfy both conditions. A robust Hadamard matrix is a hypothesis for the triangle lemma.",
+      "reviewer": "site-review-fkPHi1tAPSVNzAk9jwP_uEA67FNl7HWAgHm4VujnYfU",
+      "scope": "The registered target answers the maximum cardinality clause in §4. The paper also asks about interior unistochasticity there and about the convex hull in §7, question 3.",
+      "source_statement": "Section 4 on pages 8–9 asks how the maximum size of a pairwise strongly complementary family of permutation matrices depends on order."
+    },
+    "dependencies": "The target imports Mathlib. The proof file cites the fixed TrureTuring module at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 and applies its result to the same proposition.",
+    "domains": "The usual one-based n-element index set is represented by Fin n. Permutation matrices have natural valued binary entries and an equivalence of the index type supplies their row and column constraints.",
+    "nonvacuity": "Each positive order admits an identity singleton. The cited declaration bounds every attainable size and establishes attainability at the displayed value.",
+    "preparer": "site-publication-ffd61f59968a75740e52ee93b3f5dc4315f60e83",
+    "reviewer": "site-review-fkPHi1tAPSVNzAk9jwP_uEA67FNl7HWAgHm4VujnYfU",
+    "source_sha256": "221b481c10bf323332e628c3d6804ff6afb4a1919075ca0f16cb24bea775435e",
+    "target_digest": "e0c4b22510e97ca843428b0fa0f9d6b4020992a50da5bfb6702e672254b60e13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Grzegorz Rajchel",
+      "Adam Gąsiorowski",
+      "Karol Życzkowski"
+    ],
+    "locator": "arXiv:1804.10715v2, §4, p. 9, first full paragraph, the clause “how the maximal number k of such matrices depends on the dimension n”. The family is introduced at the end of p. 8. Definitions 4.1 and 4.3 are on p. 8. In unisto9.tex the question is on lines 686–690 and the definitions on lines 606–612 and 623–627.",
+    "path": "README.md",
+    "prior_credit": "Rajchel, Gąsiorowski and Życzkowski posed the cardinality question and observed the disjoint-support bound k ≤ n. TrureTuring proves that the maximum for every positive n is 2 raised to the 2-adic valuation of n, with both an upper bound and an attaining family. The accompanying question about unistochasticity appears in §4 on p. 9 and again in §7, question 3, on p. 13.",
+    "revision": "ffd61f59968a75740e52ee93b3f5dc4315f60e83",
+    "sha256": "221b481c10bf323332e628c3d6804ff6afb4a1919075ca0f16cb24bea775435e"
+  },
+  "source_digest": "221b481c10bf323332e628c3d6804ff6afb4a1919075ca0f16cb24bea775435e",
+  "sources": {
+    "README.md": {
+      "sha256": "221b481c10bf323332e628c3d6804ff6afb4a1919075ca0f16cb24bea775435e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The four-index condition in Definition 4.1. -/\ndef StronglyComplementaryTarget.IsComplementary {α : Type*} (p q : Matrix α α ℕ) : Prop :=\n  ∀ i j h k, p i j = 1 → p h k = 1 → q i k = 1 → q h j = 1\n\n/-- Complementarity and disjoint support as in Definition 4.3. -/\ndef StronglyComplementaryTarget.IsStronglyComplementary {α : Type*}\n    (p q : Matrix α α ℕ) : Prop :=\n  StronglyComplementaryTarget.IsComplementary p q ∧ ∀ i j, p i j = 1 → q i j = 0\n\n/-- A matrix arising from a permutation of its indices. -/\ndef StronglyComplementaryTarget.IsPermutationMatrix {α : Type*} [DecidableEq α]\n    (p : Matrix α α ℕ) : Prop :=\n  ∃ σ : Equiv.Perm α, p = σ.permMatrix ℕ\n\n/-- The supremum of the cardinalities attained by finite pairwise strongly\ncomplementary sets of permutation matrices. -/\nnoncomputable def StronglyComplementaryTarget.maxStronglyComplementary (n : ℕ) : ℕ :=\n  sSup {k | ∃ s : Finset (Matrix (Fin n) (Fin n) ℕ),\n    (∀ p ∈ s, StronglyComplementaryTarget.IsPermutationMatrix p) ∧\n      (s : Set (Matrix (Fin n) (Fin n) ℕ)).Pairwise\n        StronglyComplementaryTarget.IsStronglyComplementary ∧ s.card = k}\n\n/-- The maximum cardinality in §4 of arXiv:1804.10715v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → StronglyComplementaryTarget.maxStronglyComplementary n = 2 ^ padicValNat 2 n\n",
+    "state": "preparing",
+    "target_digest": "e0c4b22510e97ca843428b0fa0f9d6b4020992a50da5bfb6702e672254b60e13"
+  },
+  "target_id": "proposition"
+}
